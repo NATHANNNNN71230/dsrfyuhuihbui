@@ -1,0 +1,182 @@
+/*
+  Styles for the Home page sections.  
+
+  The hero section occupies the full viewport height and displays
+  the background image supplied by the client.  The blur applied
+  through inline styles in the React component uses the `filter`
+  property.  The second section is a simple white canvas that
+  becomes visible once the user scrolls past the hero.
+*/
+
+.hero {
+  height: 100vh;
+  background-image: url('/background.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  /* The navbar sits on top, so there’s no need for padding here */
+}
+
+.whiteSection {
+  min-height: 100vh;
+  background-color: #ffffff;
+  padding: 2rem;
+}
+
+/*
+  Section containing the animated body illustration and service
+  descriptions.  The container centres its contents and provides
+  breathing room around the illustration and text.
+*/
+/*
+  The body section starts transparent.  It becomes fully visible
+  when the IntersectionObserver marks it as visible (via the
+  `.visible` class).
+*/
+.bodySection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 2rem 1rem;
+  opacity: 0;
+  transition: opacity 0.6s ease-out;
+}
+
+/* When visible, fade the entire section in */
+.visible {
+  opacity: 1;
+}
+
+/*
+  Container for the body images that slides in from the right when the
+  section enters the viewport.  The overflow is hidden to clip
+  off-screen parts during the animation.
+*/
+/*
+  The image container holds both the blurred and sharp versions of the
+  illustration.  The slide‑in animation is applied only when the
+  parent section becomes visible.
+*/
+
+/*
+  The image container is relative so that the sharp image can be
+  absolutely positioned over the blurred one.  A max-width ensures
+  the illustration doesn’t exceed a reasonable size, while
+  margin:auto centres it horizontally.
+*/
+.bodyImageContainer {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+/* Apply the slide‑in animation only when the parent has the visible class */
+/* Apply the slide‑in animation only when the parent has the visible class */
+.visible .bodyImageContainer {
+  /*
+    Slow down the slide‑in animation considerably.  A longer
+    duration (3 seconds) produces a much smoother entrance for the
+    illustration as the user scrolls, matching the client’s request
+    for a graceful reveal.
+  */
+  animation: slideIn 3s ease-out forwards;
+}
+
+/*
+  Keyframes for horizontal slide-in animation: the element begins
+  fully translated to the right and fades in while moving to its
+  natural position.
+*/
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Common sizing for the two images.  They are absolutely positioned
+   and centred horizontally within their container. */
+/*
+  The blurred image is displayed normally and defines the height of
+  the container.  It spans the full width of the container while
+  preserving its aspect ratio.
+*/
+.blur {
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: 1;
+  /*
+    Mirror the transition defined on the sharp image so both images
+    cross‑fade in tandem.  Without a transition here the blurred
+    version would instantly disappear on hover, causing a white
+    flash.  Matching the durations ensures a smooth blend in
+    both directions.
+  */
+  transition: opacity 1.2s ease;
+}
+
+/*
+  The sharp image is positioned on top of the blurred one.  It
+  covers the container completely and transitions its opacity on
+  hover.
+*/
+.net {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  /*
+    Increase the duration of the fade to and from the sharp image.  A
+    1.2 second transition gives the hover effect more time to develop,
+    preventing sudden flashes as the images cross‑fade.  The same
+    timing is mirrored on the blurred image below for a seamless
+    transition in both directions.
+  */
+  transition: opacity 1.2s ease;
+}
+
+/* On hover, reveal the sharp image and hide the blurred one */
+.bodyImageContainer:hover .net {
+  opacity: 1;
+}
+
+.bodyImageContainer:hover .blur {
+  /* Fade the blurred version out at the same pace as the sharp one
+     fades in.  Without this explicit transition the blurred image
+     would disappear instantly, creating a distracting flash. */
+  opacity: 0;
+}
+
+/* Styling for the service text below the illustration */
+/* Fade in the service text once the section is visible */
+.serviceTexts {
+  margin-top: 1.5rem;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 1s ease-out;
+}
+
+.visible .serviceTexts {
+  opacity: 1;
+}
+
+.serviceTexts h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.serviceTexts p {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  max-width: 800px;
+}
